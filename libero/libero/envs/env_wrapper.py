@@ -150,7 +150,9 @@ def fog(x, severity=1):
     x = np.array(x) / 255.
     max_val = x.max()
     height_x, weight_x = x.shape[0], x.shape[1]
-    x += c[0] * plasma_fractal(wibbledecay=c[1])[:height_x, :weight_x][..., np.newaxis]
+    # plasma_fractal needs a power-of-two size; keep 256 for images up to 256 px
+    mapsize = max(256, 1 << (max(height_x, weight_x) - 1).bit_length())
+    x += c[0] * plasma_fractal(mapsize=mapsize, wibbledecay=c[1])[:height_x, :weight_x][..., np.newaxis]
     return np.clip(x * max_val / (max_val + c[0]), 0, 1) * 255
 
 def glass_blur(x, severity=1):
