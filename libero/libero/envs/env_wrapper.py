@@ -231,6 +231,7 @@ class ControlEnv:
                 robots = [robots[0]+str(init_state)]
                 
         self.noise = noise
+        self.has_robot_variant = int(init_state) != 0
 
         assert os.path.exists(
             bddl_file_name
@@ -381,7 +382,28 @@ class ControlEnv:
         self.env.seed(seed)
 
     def set_init_state(self, init_state):
-        return self.regenerate_obs_from_state(init_state)
+        obs = self.regenerate_obs_from_state(init_state)
+        if self.has_robot_variant:
+            obs = self._apply_robot_variant_pose()
+        return obs
+
+    def _apply_robot_variant_pose(self):
+        """
+        Put the arm back in the pose of its "_initstate_<N>" variant.
+
+        The saved initial states belong to the unperturbed task and include the
+        arm joints, so restoring one overwrites the variant's init_qpos.
+        """
+        sim = self.env.sim
+        for robot in self.env.robots:
+            sim.data.qpos[robot._ref_joint_pos_indexes] = robot.robot_model.init_qpos
+            sim.data.qvel[robot._ref_joint_vel_indexes] = 0.0
+        obs = self.regenerate_obs_from_state(self.get_sim_state())
+        # Without this the controller keeps its old goal and pulls the arm away.
+        for robot in self.env.robots:
+            robot.controller.update(force=True)
+            robot.controller.reset_goal()
+        return obs
 
     def regenerate_obs_from_state(self, mujoco_state):
         self.set_state(mujoco_state)
