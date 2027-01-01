@@ -124,6 +124,7 @@ If your project uses LIBERO-Plus, please submit a PR to add your work.
 - AVA-VLA: Improving Vision-Language-Action models with Active Visual Attention. (Avg 74.7) [[pdf]](https://arxiv.org/pdf/2511.18960)
 - MergeVLA: Cross-Skill Model Merging Toward a Generalist Vision-Language-Action Agent. (Avg 72.2) [[pdf]](https://arxiv.org/pdf/2511.18810) [[github]](https://github.com/MergeVLA/MergeVLA) 
 - SRPO: Self-Referential Policy Optimization for Vision-Language-Action Models. (Avg 82.1) [[pdf]](https://arxiv.org/pdf/2511.15605) [[github]](https://github.com/sii-research/siiRL) [[hf-model]](https://huggingface.co/collections/Sylvest/srpo) 
+- AirDive: Selective Corrections for Frozen Robot Policies. (94.18% on 10,030 variants, calibrated RGB-D task programs) [[arXiv]](https://arxiv.org/abs/2612.47757) [[per-perturbation scores]](https://arxiv.org/pdf/2612.47757v1#page=59) [[code and per-variant results]](https://github.com/modaxiansheng/AirDive/tree/c9a8a8199a2c5df65e678046338c831619325bde/controllers/libero_plus)
 
 🌱 ***More works are being added…***
 
