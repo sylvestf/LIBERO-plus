@@ -124,6 +124,7 @@ If your project uses LIBERO-Plus, please submit a PR to add your work.
 - AVA-VLA: Improving Vision-Language-Action models with Active Visual Attention. (Avg 74.7) [[pdf]](https://arxiv.org/pdf/2511.18960)
 - MergeVLA: Cross-Skill Model Merging Toward a Generalist Vision-Language-Action Agent. (Avg 72.2) [[pdf]](https://arxiv.org/pdf/2511.18810) [[github]](https://github.com/MergeVLA/MergeVLA) 
 - SRPO: Self-Referential Policy Optimization for Vision-Language-Action Models. (Avg 82.1) [[pdf]](https://arxiv.org/pdf/2511.15605) [[github]](https://github.com/sii-research/siiRL) [[hf-model]](https://huggingface.co/collections/Sylvest/srpo) 
+- Scene2Expert — Compiling Embodied Intelligence into Tiny Neural Experts. (94.56% overall) [[pdf]](https://raw.githubusercontent.com/JouleLeap/Scene2Expert/80cd72f08731d6474a8a68de0cc14568f4cf232b/docs/Scene2Expert.pdf) [[github]](https://github.com/JouleLeap/Scene2Expert) [[results]](https://github.com/JouleLeap/Scene2Expert/blob/80cd72f08731d6474a8a68de0cc14568f4cf232b/libero_plus/results/SCORES.md)
 
 🌱 ***More works are being added…***
 
